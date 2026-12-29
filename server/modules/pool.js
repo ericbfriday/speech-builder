@@ -12,7 +12,7 @@ if (process.env.HEROKU_DATABASE_URI) {
         host: process.env.HEROKU_DATABASE_HOST,
         port: 5432,
         database: process.env.HEROKU_DATABASE_NAME,
-        ssl: true,
+        ssl: { rejectUnauthorized: false }, // what `ssl: true` meant before pg 8
         max: 10,
         idleTimeoutMillis: 30000,
     };

@@ -1,7 +1,8 @@
-var admin = require("firebase-admin");
+var { initializeApp, cert } = require("firebase-admin/app");
+var { getAuth } = require("firebase-admin/auth");
 
-admin.initializeApp({
-  credential: admin.credential.cert({
+initializeApp({
+  credential: cert({
     "type": process.env.FIREBASE_SERVICE_ACCOUNT_TYPE,
     "project_id": process.env.FIREBASE_SERVICE_ACCOUNT_PROJECT_ID,
     "private_key_id": process.env.FIREBASE_SERVICE_ACCOUNT_PRIVATE_KEY_ID,
@@ -24,7 +25,7 @@ verify it against our firebase service account private_key.
 Then we add the decodedToken */
 var tokenDecoder = (req, res, next) => {
   if (req.headers.id_token) {
-    admin.auth().verifyIdToken(req.headers.id_token).then( (decodedToken) => {
+    getAuth().verifyIdToken(req.headers.id_token).then( (decodedToken) => {
       // Adding the decodedToken to the request so that downstream processes can use it
       req.decodedToken = decodedToken;
       next();

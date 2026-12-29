@@ -1,7 +1,6 @@
 const express = require('express');
 const router = require('express').Router();
 const bodyParser = require('body-parser');
-const request = require('request');
 require('dotenv').config();
 const pool = require('../modules/pool');
 
