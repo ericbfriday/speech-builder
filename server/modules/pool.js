@@ -12,7 +12,9 @@ if (process.env.HEROKU_DATABASE_URI) {
         host: process.env.HEROKU_DATABASE_HOST,
         port: 5432,
         database: process.env.HEROKU_DATABASE_NAME,
-        ssl: true,
+        ssl: { rejectUnauthorized: true,
+            ...(process.env.HEROKU_DATABASE_CA ? { ca: process.env.HEROKU_DATABASE_CA.replace(/\\n/g, '\n') } : {})
+        },
         max: 10,
         idleTimeoutMillis: 30000,
     };
